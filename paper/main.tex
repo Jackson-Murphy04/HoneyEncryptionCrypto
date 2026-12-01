@@ -163,9 +163,9 @@ experiment~\cite{cochran1954}.
 
 We updated the scripts to log the git commit in the JSON and take a set seed, 
 which allows an experiment to be repeated exactly. This report's data, however, 
-comes from an unseeded Linux run. Because it relied on OS randomness, we are 
-unable to get those exact numbers again, but the process itself is repeatable 
-and will produce similar statistics.
+comes from an unseeded Linux run. Because the experiment relied on OS randomness, 
+we are unable to reproduce those exact numbers, but the process itself is 
+repeatable and will produce similar statistics.
 
 \section{Implementation and Testing/Results}
 \label{sec:results}
@@ -282,9 +282,9 @@ cryptographic security.
 \section{Conclusion}
 \label{sec:conclusion}
 We built a small honey-encryption prototype that works over a set of 112 
-meeting messages.The uniform encoder matched its target distribution over 
+meeting messages. The uniform encoder matched its target distribution over 
 1,120,000 trials, while the weighted encoder matched its hand-written 
-synthetic previous over 560,000 trials. Also, we verified that the candidate 
+synthetic prior over 560,000 trials. Also, we verified that the candidate 
 set is decreased by knowing basic side information and that incorrect passwords 
 consistently result in grammatically coherent phrases.
 
