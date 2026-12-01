@@ -159,7 +159,13 @@ These are descriptive sample comparisons, not security proofs. The original
 incorrect-password experiment has an expected count of five per message, and
 the pooled experiment has fewer than one expected count per message; the
 chi-square approximations are therefore fragile, especially for the pooled
-experiment.
+experiment~\cite{cochran1954}.
+
+We updated the scripts to log the git commit in the JSON and take a set seed, 
+which allows an experiment to be repeated exactly. This report's data, however, 
+comes from an unseeded Linux run. Because it relied on OS randomness, we are 
+unable to get those exact numbers again, but the process itself is repeatable 
+and will produce similar statistics.
 
 \section{Implementation and Testing/Results}
 \label{sec:results}
@@ -272,6 +278,24 @@ information, connecting the weighted DTE to an end-to-end construction, and
 performing a more rigorous security analysis. Any such extension should
 preserve the distinction between format validity, statistical fit, and
 cryptographic security.
+
+\section{Conclusion}
+\label{sec:conclusion}
+We built a small honey-encryption prototype that works over a set of 112 
+meeting messages.The uniform encoder matched its target distribution over 
+1,120,000 trials, while the weighted encoder matched its hand-written 
+synthetic previous over 560,000 trials. Also, we verified that the candidate 
+set is decreased by knowing basic side information and that incorrect passwords 
+consistently result in grammatically coherent phrases.
+
+These results do not necessarily mean that the prototype is secure. The weights 
+for the non-uniform encoder are made up since we lacked real conversation data, 
+and the 112-message space is very limited. Also, the wrong-password tests missed 
+the sample size required for strong statistical claims, and we failed to link the 
+weighted encoder to the password layer. The password layer is not authenticated. 
+Because there is no authentication on the password layer, it can't actually tell if 
+a password is right or wrong. This prototype is just for experimenting with the concept, 
+not for keeping real secrets safe.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
